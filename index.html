@@ -1,325 +1,423 @@
 <!DOCTYPE html>
 <html lang="hr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kalkulator poreza i doprinosa 2026 – GoThrive</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator poreza i doprinosa 2027. | GoThrive</title>
+<meta name="claude:search" content="GoThrive kalkulator poreza i doprinosa za 2027. godinu. Usporedba ugovora o radu, ugovora o djelu, autorskog ugovora i paušalnog obrta, zatim paušala, d.o.o.-a i obrta dohodaša, obračun plaće i tablica paušalnih razreda. Tamnoplavo zaglavlje, kartice s rezultatima i oznaka da su nove osnovice i doprinosi za 2027. već uračunati, uz napomenu da je izračun informativan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
 <style>
-  :root {
-    --brand: #1a3a5c;
-    --brand2: #2e75b6;
-    --accent: #27ae60;
-    --accent2: #f39c12;
-    --bg: #f4f7fb;
-    --card: #ffffff;
-    --border: #dde3ec;
-    --muted: #7a8a9a;
-    --red: #e74c3c;
-    --input-bg: #eaf3fb;
-    --result-bg: #eafaf1;
-    --result-border: #27ae60;
-    --orange-bg: #fef5e7;
-    --orange-border: #f39c12;
-    --radius: 12px;
-    --shadow: 0 2px 16px rgba(26,58,92,0.10);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: var(--bg);
-    color: #222;
-    min-height: 100vh;
-  }
-  header {
-    background: linear-gradient(135deg, var(--brand) 0%, var(--brand2) 100%);
-    color: #fff;
-    padding: 28px 32px 20px;
-    text-align: center;
-  }
-  header h1 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.5px; }
-  header p  { font-size: 0.92rem; opacity: 0.78; margin-top: 4px; }
-  header .badge {
-    display: inline-block; background: var(--accent2); color: #fff;
-    font-size: 0.75rem; font-weight: 700; border-radius: 20px;
-    padding: 2px 10px; margin-top: 8px; letter-spacing: 0.5px;
-  }
-
-  /* Tabs */
-  .tabs {
-    display: flex; justify-content: center; gap: 4px;
-    background: var(--brand); padding: 0 24px;
-    overflow-x: auto;
-  }
-  .tab-btn {
-    background: transparent; border: none; cursor: pointer;
-    color: rgba(255,255,255,0.65); font-size: 0.88rem; font-weight: 600;
-    padding: 12px 20px; border-bottom: 3px solid transparent;
-    transition: all 0.2s; white-space: nowrap;
-  }
-  .tab-btn:hover { color: #fff; }
-  .tab-btn.active { color: #fff; border-bottom-color: var(--accent2); }
-
-  .tab-content { display: none; }
-  .tab-content.active { display: block; }
-
-  main { max-width: 860px; margin: 0 auto; padding: 28px 16px 48px; }
-
-  /* Cards */
-  .card {
-    background: var(--card); border-radius: var(--radius);
-    box-shadow: var(--shadow); margin-bottom: 20px;
-    overflow: hidden; border: 1px solid var(--border);
-  }
-  .card-header {
-    background: linear-gradient(90deg, var(--brand) 0%, var(--brand2) 100%);
-    color: #fff; padding: 14px 20px;
-    font-size: 0.95rem; font-weight: 700; letter-spacing: 0.2px;
-  }
-  .card-body { padding: 20px; }
-
-  /* Input grid */
-  .input-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-  }
-  @media(max-width: 560px) { .input-grid { grid-template-columns: 1fr; } }
-  .field { display: flex; flex-direction: column; gap: 5px; }
-  .field label {
-    font-size: 0.82rem; font-weight: 600; color: var(--muted);
-    text-transform: uppercase; letter-spacing: 0.4px;
-  }
-  .field input, .field select {
-    border: 1.5px solid var(--border); border-radius: 8px;
-    padding: 10px 14px; font-size: 1rem; background: var(--input-bg);
-    color: var(--brand); font-weight: 600;
-    transition: border-color 0.2s, box-shadow 0.2s;
-    outline: none;
-  }
-  .field input:focus, .field select:focus {
-    border-color: var(--brand2); box-shadow: 0 0 0 3px rgba(46,117,182,0.12);
-  }
-  .field .hint {
-    font-size: 0.75rem; color: var(--muted); font-style: italic;
-  }
-  .full { grid-column: 1/-1; }
-
-  /* Results */
-  .results-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-    margin-top: 6px;
-  }
-  @media(max-width: 560px) { .results-grid { grid-column: 1fr; } }
-  .result-item {
-    background: #f8fafb; border-radius: 8px; padding: 12px 14px;
-    border-left: 3px solid var(--border);
-  }
-  .result-item.green { background: var(--result-bg); border-left-color: var(--accent); }
-  .result-item.orange { background: var(--orange-bg); border-left-color: var(--accent2); }
-  .result-item.blue { background: #eef4fb; border-left-color: var(--brand2); }
-  .result-item .r-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-  .result-item .r-value {
-    font-size: 1.25rem; font-weight: 700; color: var(--brand);
-    margin-top: 2px;
-  }
-  .result-item.green .r-value { color: var(--accent); }
-  .result-item.orange .r-value { color: #d68910; }
-  .result-item.blue .r-value { color: var(--brand2); }
-  .result-item .r-sub { font-size: 0.73rem; color: var(--muted); margin-top: 1px; }
-
-  .breakdown { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.88rem; }
-  .breakdown th {
-    background: var(--brand); color: #fff; padding: 8px 12px;
-    text-align: left; font-size: 0.78rem; text-transform: uppercase;
-  }
-  .breakdown th:last-child, .breakdown td:last-child { text-align: right; }
-  .breakdown td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
-  .breakdown tr:last-child td { border-bottom: none; }
-  .breakdown tr:nth-child(even) td { background: #f8fafb; }
-  .breakdown .total td {
-    font-weight: 700; background: var(--result-bg) !important;
-    color: var(--accent); border-top: 2px solid var(--accent);
-  }
-  .breakdown .subtotal td { font-weight: 600; color: var(--brand); }
-  .breakdown .deduction td { color: var(--red); }
-  .compare-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
-  .compare-table th {
-    background: var(--brand); color: #fff; padding: 10px 12px;
-    font-size: 0.78rem; text-align: center; text-transform: uppercase;
-  }
-  .compare-table th:first-child { text-align: left; }
-  .compare-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
-  .compare-table tr:nth-child(even) td { background: #f8fafb; }
-  .compare-table .bar-cell { width: 160px; }
-  .bar-wrap { background: #e8f0fa; border-radius: 4px; height: 14px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--brand2), var(--accent)); transition: width 0.5s; }
-  .compare-table .best td { background: var(--result-bg) !important; font-weight: 700; }
-  .compare-table .pct { font-size: 0.82rem; color: var(--muted); }
-  .brackets { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
-  .brackets th { background: var(--brand2); color: #fff; padding: 8px 10px; text-align: center; font-size: 0.78rem; }
-  .brackets td { padding: 7px 10px; text-align: center; border-bottom: 1px solid var(--border); }
-  .brackets tr.active-bracket td { background: #fff9e6; font-weight: 700; color: var(--brand); border-left: 3px solid var(--accent2); }
-  .divider { height: 1px; background: var(--border); margin: 18px 0; }
-  .note-box {
-    background: #fffbea; border: 1px solid #f0d060; border-radius: 8px;
-    padding: 12px 14px; font-size: 0.8rem; color: #7a6000; margin-top: 12px;
-    line-height: 1.6;
-  }
-  .note-box strong { color: var(--brand); }
-  footer {
-    text-align: center; padding: 20px;
-    font-size: 0.78rem; color: var(--muted);
-    border-top: 1px solid var(--border);
-  }
+/* VOICE: jasno i smireno, kao dobar računovođa koji ti je prijatelj
+   IDEA: jedna brojka koja ti ostaje, sve ostalo ispod nje na klik
+   PICTURE: kartice s neto iznosom i trakom udjela, detalji u preklopnim tablicama
+   COLOUR and TYPE (novi brend, Montserrat): GoThrive navy i krem, ljubičasta za akcije, limeta samo za "ažurirano 2027"; Playfair naslovi, Manrope brojke i tekst
+   LAYOUT: zaglavlje, postavke stopa, četiri kartice-alata, napomena na dnu */
+:root{color-scheme:light;--navy:#202a44;--navy2:#161d2f;--purple:#6246ea;--purple2:#4f35d2;--lilac:#f1eefe;--lime:#d9e63f;--teal:#a8dadc;--tealbg:#e1f0f1;--cream:#f7f3ea;--ink:#161d2f;--body:#313c59;--muted:#465272;--line:rgba(32,42,68,.12);--warn:#8a5a00;--warnbg:#fff4d6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--body);font:16px/1.55 'Montserrat',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Montserrat',sans-serif;color:var(--ink);letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance}
+a{color:var(--purple2)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+.lbl{font:600 12px/1.2 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid rgba(98,70,234,.45);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>🧮 Kalkulator poreza i doprinosa</h1>
-  <p>Republika Hrvatska · Porezne stope 2026.</p>
-  <div class="badge">GoThrive · Edukacijski alat</div>
+
+<style>
+.top{background:var(--navy);color:var(--cream)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px}
+.bar img{height:40px;width:auto;display:block}
+.pill{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 'Montserrat',sans-serif;background:var(--lime);color:var(--navy);padding:9px 14px;border-radius:999px}
+.hero{padding:36px 0 40px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:end}
+.hero h1{color:var(--cream);font-size:clamp(32px,4.4vw,48px)}
+.hero p{margin:12px 0 0;color:#dadee8;font-size:17px;max-width:600px}
+.done{background:rgba(247,243,234,.06);border:1px solid rgba(247,243,234,.2);border-radius:16px;padding:18px 20px}
+.done .lbl{color:var(--teal)}
+.done ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;color:#dadee8}
+.done li{display:flex;gap:10px}
+.done li::before{content:"";flex:none;width:8px;height:8px;margin-top:7px;border-radius:999px;background:var(--lime)}
+.done b{color:#fff;font-weight:600}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="bar"><img src="data:image/png;base64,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" alt="GoThrive"><span class="pill">Ažurirano za 2027.</span></div>
+    <div class="hero">
+      <div>
+        <h1>Koliko ti stvarno ostaje?</h1>
+        <p>Usporedi ugovore, paušalni obrt, d.o.o. i obrt dohodaša. Upiši iznos i odmah vidiš neto, poreze i doprinose za 2027. godinu.</p>
+      </div>
+      <div class="done" aria-label="Što smo već uračunali">
+        <span class="lbl">Već smo uračunali promjene od 1. 1. 2027.</span>
+        <ul>
+          <li><span><b>Nove osnovice za doprinose</b> prema prosječnoj bruto plaći od 2.166 € (do sada 1.993 €).</span></li>
+          <li><span><b>Veći doprinosi za paušaliste</b> u 6. i 7. razredu (koeficijent 0,45 i 0,50) koje je izglasao Sabor.</span></li>
+          <li><span><b>Veći paušalni porez</b> u 6. i 7. razredu jer se priznati izdaci smanjuju na 70 % i 55 %.</span></li>
+          <li><span><b>Viši doprinosi direktora i dohodaša</b>: minimalna osnovica raste na 1.407,90 €.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </header>
-<div class="tabs">
-  <button class="tab-btn active" onclick="switchTab('placa')">📋 Obračun plaće</button>
-  <button class="tab-btn" onclick="switchTab('usporedba')">📊 Usporedba ugovora</button>
-  <button class="tab-btn" onclick="switchTab('pausalni')">🏪 Paušalni obrt</button>
-</div>
-<main>
-<div id="tab-placa" class="tab-content active">
-  <div class="card">
-    <div class="card-header">▶ Unos podataka</div>
-    <div class="card-body">
-      <div class="input-grid">
-        <div class="field"><label>Bruto iznos plaće (€)</label><input type="number" id="p_bruto" value="2000" min="1" step="10" oninput="calcPlaca()"><span class="hint">Upiši bruto iznos</span></div>
-        <div class="field"><label>Osobni odbitak (€)</label><input type="number" id="p_odbitak" value="560" min="0" step="10" oninput="calcPlaca()"><span class="hint">Osnova 560 €</span></div>
-        <div class="field"><label>Prirez (%)</label><input type="number" id="p_prirez" value="0" min="0" max="20" step="0.5" oninput="calcPlaca()"><span class="hint">Zagreb = 0 %</span></div>
-        <div class="field"><label>ZO doprinos (16,5 %)?</label><select id="p_zo" onchange="calcPlaca()"><option value="da" selected>DA – poslodavac plaća ZO</option><option value="ne">NE – nema ZO</option></select></div>
+
+<style>
+.main{padding:32px 0 56px;display:flex;flex-direction:column;gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 2px 6px rgba(32,42,68,.06)}
+.rates{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 24px}
+.rates .txt{flex:1 1 300px}
+.rates h2{font-size:22px}
+.rates p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font:600 13px/1.2 'Montserrat',sans-serif;color:var(--ink)}
+.field small{font-size:12px;color:var(--muted)}
+.inp{display:flex;align-items:center;border:1px solid rgba(32,42,68,.25);border-radius:12px;background:#fff;height:46px;padding:0 12px;gap:6px;min-width:120px}
+.inp:focus-within{border-color:var(--purple);box-shadow:0 0 0 3px rgba(98,70,234,.18)}
+.inp input,.inp select{all:unset;flex:1;font:600 16px/1 'Montserrat',sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;width:100%}
+.inp span{color:var(--muted);font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;font:600 14px/1 'Montserrat',sans-serif;padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);transition:background .15s}
+.tab:hover{background:var(--lilac)}
+.tab[aria-selected=true]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.tab:focus-visible{outline:3px solid rgba(98,70,234,.45);outline-offset:2px}
+[role=tabpanel][hidden]{display:none}
+.panelhead{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.panelhead h2{font-size:clamp(24px,2.8vw,30px)}
+.panelhead p{margin:6px 0 0;color:var(--muted);max-width:620px}
+.assume{font-size:13px;color:var(--muted);margin:14px 0 0}
+</style>
+<main class="main wrap">
+  <section class="card rates" aria-labelledby="rates-h">
+    <div class="txt">
+      <h2 id="rates-h">Porezne stope tvog grada ili općine</h2>
+      <p>Stope poreza na dohodak određuje grad ili općina u kojoj živiš. Upisane su zagrebačke. Svoje provjeri u <a href="https://porezna-uprava.gov.hr/hr/porez-na-dohodak-3939/3939" target="_blank" rel="noopener">tablici Porezne uprave</a>.</p>
+    </div>
+    <div class="field"><label for="st-n">Niža stopa</label><div class="inp"><input id="st-n" inputmode="decimal" value="23"><span>%</span></div></div>
+    <div class="field"><label for="st-v">Viša stopa</label><div class="inp"><input id="st-v" inputmode="decimal" value="33"><span>%</span></div></div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Kalkulatori">
+    <button class="tab" role="tab" id="t-ugovori" aria-controls="p-ugovori" aria-selected="true">Ugovor ili paušal</button>
+    <button class="tab" role="tab" id="t-oblik" aria-controls="p-oblik" aria-selected="false" tabindex="-1">Paušal, d.o.o. ili dohodaš</button>
+    <button class="tab" role="tab" id="t-placa" aria-controls="p-placa" aria-selected="false" tabindex="-1">Obračun plaće</button>
+    <button class="tab" role="tab" id="t-razredi" aria-controls="p-razredi" aria-selected="false" tabindex="-1">Paušalni obrt 2027.</button>
+  </div>
+
+<style>
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.opt{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;background:var(--cream);position:relative}
+.opt.best{background:var(--lilac);border-color:rgba(98,70,234,.4)}
+.opt .lbl{color:var(--muted)}
+.opt.best .lbl{color:var(--purple)}
+.opt h3{font-size:19px}
+.big{font:700 30px/1.1 'Montserrat',sans-serif;color:var(--ink);letter-spacing:-.01em}
+.big small{font-size:15px;font-weight:600;color:var(--muted)}
+.meter{height:8px;border-radius:999px;background:rgba(32,42,68,.1);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--purple);border-radius:999px}
+.sub{font-size:13px;color:var(--muted)}
+.na{font-size:14px;color:var(--warn);background:var(--warnbg);border-radius:10px;padding:8px 10px}
+details.det{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+details.det summary{cursor:pointer;font:600 14px/1.3 'Montserrat',sans-serif;color:var(--purple2)}
+.tblwrap{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:180px}
+thead th{font:600 12px/1.3 'Montserrat',sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;background:var(--cream)}
+tr.tot td{font-weight:700;color:var(--ink)}
+.new{display:inline-block;font:600 11px/1 'Montserrat',sans-serif;background:var(--lime);color:var(--navy);padding:4px 7px;border-radius:999px;margin-left:6px;vertical-align:1px}
+</style>
+  <section class="card" role="tabpanel" id="p-ugovori" aria-labelledby="t-ugovori">
+    <div class="panelhead">
+      <div><h2>Isti posao, pet načina naplate</h2><p>Klijent ili poslodavac je spreman platiti ukupno ovoliko mjesečno. Pogledaj koliko ti ostaje ovisno o tome kako surađujete.</p></div>
+      <div class="field"><label for="u-iznos">Ukupan mjesečni trošak klijenta</label><div class="inp" style="min-width:220px"><input id="u-iznos" inputmode="decimal" value="2.000"><span>€</span></div></div>
+    </div>
+    <div class="opts" id="u-opts"></div>
+    <details class="det"><summary>Pogledaj cijeli obračun</summary><div class="tblwrap"><table id="u-tbl"></table></div></details>
+    <p class="assume">Pretpostavke: imaš više od 30 godina, nemaš djecu ni uzdržavane članove, uplaćuješ u II. mirovinski stup i plaća se doprinos za zdravstveno. Za paušalni obrt razred se određuje prema godišnjem iznosu (mjesečni × 12).</p>
+  </section>
+
+<style>
+.costs{display:grid;grid-template-columns:minmax(0,1fr) 140px 140px;gap:8px 12px;align-items:center;font-size:14px;margin-top:6px}
+.costs .h{font:600 12px/1.3 'Montserrat',sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.costs .inp{height:40px;min-width:0}
+.costs .inp input{font-size:15px}
+.costs .dash{text-align:center;color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+@media(max-width:520px){.costs{grid-template-columns:minmax(0,1fr) 96px 96px}}
+.warnbox{font-size:13px;color:var(--warn);background:var(--warnbg);border-radius:12px;padding:10px 12px;margin-top:12px}
+</style>
+  <section class="card" role="tabpanel" id="p-oblik" aria-labelledby="t-oblik" hidden>
+    <div class="panelhead">
+      <div><h2>Paušalni obrt, d.o.o. ili obrt dohodaš</h2><p>Upiši koliko mjesečno naplatiš i koliko trošiš na posao. Kalkulator pokazuje koliko ti ostaje za trošenje u svakom obliku.</p></div>
+      <div class="field"><label for="o-iznos">Mjesečni primitak</label><div class="inp" style="min-width:220px"><input id="o-iznos" inputmode="decimal" value="3.000"><span>€</span></div></div>
+    </div>
+    <div class="two">
+      <div>
+        <h3 style="font-size:19px">Mjesečni troškovi posla</h3>
+        <div class="costs" id="o-costs" role="group" aria-label="Mjesečni troškovi">
+          <span class="h">Trošak</span><span class="h">Paušal</span><span class="h">d.o.o. i dohodaš</span>
+        </div>
+        <p class="assume">Komora: od 1. 1. 2027. komorski doprinos za obrtnike smanjen je s 2 % na 1,5 % osnovnog osobnog odbitka. Za d.o.o. troškovi smanjuju dobit, a za dohodaša dohodak. Paušalistu se troškovi ne priznaju pa samo smanjuju ono što ti ostaje.</p>
+      </div>
+      <div>
+        <div class="opts" id="o-opts"></div>
+        <div id="o-warn"></div>
       </div>
     </div>
-  </div>
-  <div class="card">
-    <div class="card-header">▶ Rezultati</div>
-    <div class="card-body">
-      <div class="results-grid">
-        <div class="result-item green"><div class="r-label">✅ Neto plaća</div><div class="r-value" id="p_neto">–</div><div class="r-sub">Iznos na ruku</div></div>
-        <div class="result-item orange"><div class="r-label">🏢 Bruto 2</div><div class="r-value" id="p_bruto2">–</div><div class="r-sub">Ukupan trošak</div></div>
-        <div class="result-item blue"><div class="r-label">📊 Neto/Bruto2</div><div class="r-value" id="p_udio">–</div></div>
-        <div class="result-item"><div class="r-label">💸 Ukupan porez</div><div class="r-value" id="p_porez_total">–</div></div>
-      </div>
-      <div class="divider"></div>
-      <table class="breakdown"><thead><tr><th>Stavka</th><th>Iznos (€)</th></tr></thead><tbody id="p_breakdown"></tbody></table>
+    <details class="det"><summary>Pogledaj cijeli obračun</summary><div class="tblwrap"><table id="o-tbl"></table></div></details>
+    <p class="assume">Pretpostavke: obrt je glavna djelatnost, direktor d.o.o.-a prima plaću u visini minimalne osnovice za članove uprave (1.407,90 €), a ostatak dobiti isplaćuje kao dividendu. Dohodaš plaća doprinose na minimalnu osnovicu. Nisu uračunate zakonske rezerve j.d.o.o.-a ni PDV.</p>
+  </section>
+
+  <section class="card" role="tabpanel" id="p-placa" aria-labelledby="t-placa" hidden>
+    <div class="panelhead">
+      <div><h2>Obračun plaće: od bruta do neta</h2><p>Za radnike i za direktore koji si isplaćuju plaću. Upisana je minimalna plaća direktora za 2027.</p></div>
     </div>
-  </div>
-  <div class="note-box"><strong>Napomena:</strong> Granica niže/više stope: 350 €/mj. porezne osnovice. Porez 23% do 350€, 33% iznad.</div>
-</div><div id="tab-usporedba" class="tab-content">
-  <div class="card">
-    <div class="card-header">▶ Ukupni trošak poslodavca / naručitelja</div>
-    <div class="card-body">
-      <div class="input-grid">
-        <div class="field"><label>Ukupan budžet (€)</label><input type="number" id="u_budget" value="2000" min="1" step="50" oninput="calcUsporedba()"><span class="hint">Što je poslodavac spreman ukupno platiti</span></div>
-        <div class="field"><label>Osobni odbitak – ugovor o radu (€)</label><input type="number" id="u_odbitak" value="560" min="0" step="10" oninput="calcUsporedba()"></div>
+    <div class="two">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="field"><label for="p-bruto">Bruto plaća</label><div class="inp"><input id="p-bruto" inputmode="decimal" value="1.407,90"><span>€</span></div></div>
+        <div class="field"><label for="p-djeca">Broj uzdržavane djece</label><div class="inp"><select id="p-djeca"><option value="0">Nema</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div></div>
+        <div class="field"><label for="p-clan">Ostali uzdržavani članovi</label><div class="inp"><select id="p-clan"><option value="0">Nema</option><option>1</option><option>2</option><option>3</option></select></div></div>
+        <div class="field"><label for="p-inv">Invaliditet</label><div class="inp"><select id="p-inv"><option value="0">Nema</option><option value="0.3">Manji od 100 %</option><option value="1">100 %</option></select></div></div>
+        <div class="field"><label for="p-zo">Plaća se doprinos za zdravstveno (16,5 %)</label><div class="inp"><select id="p-zo"><option value="1">Da</option><option value="0">Ne, poslodavac ima oslobođenje</option></select></div></div>
+      </div>
+      <div>
+        <div class="opts" id="p-opts"></div>
+        <div class="tblwrap"><table id="p-tbl"></table></div>
+        <div id="p-note"></div>
       </div>
     </div>
-  </div>
-  <div class="card">
-    <div class="card-header">▶ Usporedba neto iznosa</div>
-    <div class="card-body">
-      <table class="compare-table"><thead><tr><th>Vrsta ugovora</th><th>Bruto (€)</th><th>Neto (€)</th><th>% budžeta</th><th class="bar-cell">Vizualizacija</th></tr></thead><tbody id="u_tbody"></tbody></table>
-      <div class="note-box" style="margin-top:14px"><strong>Napomene:</strong><br>• <strong>Ugovor o radu:</strong> ZO 16,5% poslodavac, MO 20% radnik.<br>• <strong>Ugovor o djelu:</strong> ZO 7,5% naručitelj, MO 10% radnik, nema odbitka.<br>• <strong>Autorski ugovor:</strong> Kao djelo + 30% normiranih troškova.<br>• <strong>Paušalni obrt (primarna):</strong> Fiksni doprinosi 290,978 €/mj.<br>• <strong>Paušalni obrt (uz rad):</strong> Doprinosi 66,94 €/mj.</div>
+  </section>
+
+  <section class="card" role="tabpanel" id="p-razredi" aria-labelledby="t-razredi" hidden>
+    <div class="panelhead">
+      <div><h2>Paušalni obrt: razred, porez i doprinosi</h2><p>Upiši koliko si naplatio/la u godini. Ako obrt nije radio cijelu godinu, upiši broj mjeseci pa se razred određuje preračunom na 12 mjeseci.</p></div>
     </div>
-  </div>
-</div>
-<div id="tab-pausalni" class="tab-content">
-  <div class="card">
-    <div class="card-header">▶ Unos podataka</div>
-    <div class="card-body">
-      <div class="input-grid">
-        <div class="field"><label>Godišnji primitci (€)</label><input type="number" id="pa_prihod" value="24000" min="0" step="500" oninput="calcPausalni()"><span class="hint">Ukupni godišnji prihodi obrta</span></div>
-        <div class="field"><label>Vrsta paušalnog obrta</label><select id="pa_vrsta" onchange="calcPausalni()"><option value="primarna">Primarna djelatnost</option><option value="uzrad">Uz zaposlenje / mirovinu</option></select></div>
-        <div class="field"><label>Broj mjeseci poslovanja</label><input type="number" id="pa_mjes" value="12" min="1" max="12" step="1" oninput="calcPausalni()"></div>
+    <div class="two">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="field"><label for="r-prim">Ukupni primici u godini</label><div class="inp"><input id="r-prim" inputmode="decimal" value="24.000"><span>€</span></div></div>
+        <div class="field"><label for="r-vrsta">Obrt ti je</label><div class="inp"><select id="r-vrsta"><option value="g">Glavna djelatnost</option><option value="d">Uz posao (ugovor o radu)</option></select></div></div>
+        <div class="field"><label for="r-mj">Broj mjeseci poslovanja</label><div class="inp"><select id="r-mj"><option>12</option><option>11</option><option>10</option><option>9</option><option>8</option><option>7</option><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><small>Svaki puni mjesec plus mjesec u kojem si otvorio/la obrt.</small></div>
+      </div>
+      <div>
+        <div class="opts" id="r-opts"></div>
+        <div class="tblwrap"><table id="r-calc"></table></div>
       </div>
     </div>
-  </div>
-  <div class="card">
-    <div class="card-header">▶ Rezultati</div>
-    <div class="card-body">
-      <div class="results-grid">
-        <div class="result-item green"><div class="r-label">✅ Godišnji neto</div><div class="r-value" id="pa_neto_god">–</div></div>
-        <div class="result-item green"><div class="r-label">✅ Mjesečni neto</div><div class="r-value" id="pa_neto_mjes">–</div></div>
-        <div class="result-item orange"><div class="r-label">📅 Godišnji doprinosi</div><div class="r-value" id="pa_doprinosi">–</div></div>
-        <div class="result-item"><div class="r-label">🏛️ Godišnji porez</div><div class="r-value" id="pa_porez">–</div></div>
-        <div class="result-item blue"><div class="r-label">📊 Kvartalni porez</div><div class="r-value" id="pa_kvart">–</div></div>
-        <div class="result-item blue"><div class="r-label">📊 Udio neto</div><div class="r-value" id="pa_udio">–</div></div>
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-header">▶ Porezni razredi 2026</div>
-    <div class="card-body"><table class="brackets"><thead><tr><th>#</th><th>Od</th><th>Do</th><th>Paušalni dohodak</th><th>Godišnji porez</th><th>Mj. porez</th></tr></thead><tbody id="pa_brackets_body"></tbody></table></div>
-  </div>
-</div>
+    <h3 style="font-size:22px;margin:28px 0 4px">Svi razredi u 2027.</h3>
+    <div class="tblwrap"><table id="r-tbl"></table></div>
+    <p class="assume">Doprinosi uz posao računaju se na godišnji paušalni dohodak, najviše do godišnje osnovice za drugu djelatnost (16.894,80 € u 2027.). Paušalni porez je 12 % godišnjeg paušalnog dohotka.</p>
+  </section>
+
+<style>
+.disc{background:var(--navy);color:#dadee8;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.disc h2{color:var(--cream);font-size:22px}
+.disc p{margin:0;font-size:14px}
+.disc a{color:var(--teal)}
+</style>
+  <section class="disc" aria-labelledby="disc-h">
+    <h2 id="disc-h">Važno: ovo je informativni izračun</h2>
+    <p>Kalkulator služi za okvirnu usporedbu i ne zamjenjuje savjet računovođe ili poreznog savjetnika. Izračuni se temelje na propisima i iznosima poznatima u prosincu 2026., uz pojednostavljene pretpostavke navedene uz svaki izračun. Neki su iznosi zaokruženi ili približni. Službene iznose osnovica Ministarstvo financija objavljuje naredbom u Narodnim novinama, a tvoja stvarna obveza ovisi o tvojoj situaciji (dob, djeca, mjesto prebivališta, druga primanja, olakšice, vrsta djelatnosti).</p>
+    <p>GoThrive ne odgovara za odluke donesene isključivo na temelju ovog izračuna. Prije otvaranja obrta ili tvrtke, promjene oblika poslovanja ili potpisivanja ugovora provjeri svoju situaciju s računovođom ili u Poreznoj upravi.</p>
+    <p>Imaš pitanje? Javi nam se na <a href="mailto:info@gothrive.hr">info@gothrive.hr</a></p>
+  </section>
 </main>
-<footer>GoThrive · Edukacijski alat · Stope 2026. · Za točan izračun konzultirajte poreznog savjetnika.</footer>
+
+<style>
+.foot{background:var(--navy2);color:#b4bccd;padding:24px 0;font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+<footer class="foot"><div class="wrap"><span>Izračun prema modelu Tonija Miluna, prilagodio GoThrive za 2027.</span><span>GoThrive · AI-skilled freelanceri</span></div></footer>
+
 <script>
-const fmt = n => n.toLocaleString('hr-HR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
-const fmtPct = n => (n*100).toFixed(1)+' %';
-function switchTab(name){document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('tab-'+name).classList.add('active');event.target.classList.add('active');}
-function calcPlaca(){
-  const bruto=parseFloat(document.getElementById('p_bruto').value)||0;
-  const odbitak=parseFloat(document.getElementById('p_odbitak').value)||0;
-  const prirezP=parseFloat(document.getElementById('p_prirez').value)||0;
-  const zoDA=document.getElementById('p_zo').value==='da';
-  if(bruto<=0)return;
-  const mo1=bruto*0.15,mo2=bruto*0.05,moUk=mo1+mo2;
-  const dohodak=bruto-moUk;
-  const ooIsk=Math.min(dohodak,odbitak);
-  const poreznaOsn=Math.max(0,dohodak-ooIsk);
-  const porezNizi=Math.min(poreznaOsn,350)*0.23;
-  const porezVisi=Math.max(0,poreznaOsn-350)*0.33;
-  const prirez=(porezNizi+porezVisi)*(prirezP/100);
-  const porezUk=porezNizi+porezVisi+prirez;
-  const neto=dohodak-porezUk;
-  const zoDopr=zoDA?bruto*0.165:0;
-  const bruto2=bruto+zoDopr;
-  document.getElementById('p_neto').textContent=fmt(neto);
-  document.getElementById('p_bruto2').textContent=fmt(bruto2);
-  document.getElementById('p_udio').textContent=fmtPct(neto/bruto2);
-  document.getElementById('p_porez_total').textContent=fmt(porezUk);
-  const rows=[['BRUTO iznos',bruto,''],['1. MO (15%)',-mo1,'deduction'],['2. MO (5%)',-mo2,'deduction'],['Ukupno MO',-moUk,'subtotal'],['DOHODAK',dohodak,'subtotal'],['Osobni odbitak',-ooIsk,'deduction'],['Porezna osnovica',poreznaOsn,''],['Porez 23%',-porezNizi,'deduction'],['Porez 33%',-porezVisi,'deduction'],...(prirezP>0?[['Prirez',-prirez,'deduction']]:[]),['Ukupan porez',-porezUk,'subtotal'],['✅ NETO PLAĆA',neto,'total'],...(zoDA?[['ZO na plaću (16,5%)',zoDopr,''],['🏢 BRUTO 2',bruto2,'total']]:[])];
-  document.getElementById('p_breakdown').innerHTML=rows.map(([l,v,c])=>'<tr class="'+c+'"><td>'+l+'</td><td style="text-align:right;font-weight:'+(c==='total'?700:400)+'">'+fmt(Math.abs(v))+'</td></tr>').join('');
+{
+/* ---------- parametri za 2027. ---------- */
+const P = {
+  prosjek: 2166,          // prosječna bruto plaća I.–VIII. 2026. (osnovica za 2027.)
+  osobni: 600,            // osnovni osobni odbitak mjesečno
+  prag: 5000,             // mjesečni prag više stope (60.000 € godišnje)
+  koefUprava: 0.65,       // članovi uprave i obrtnici dohodaši
+  kapDruga: 16894.80,     // najviša godišnja osnovica za drugu djelatnost
+  porezPaus: 0.12,
+  razredi: [              // gornja granica, priznati izdaci, koeficijent za doprinose
+    {g:11300,izd:.85,k:.40},{g:15300,izd:.85,k:.40},{g:19900,izd:.85,k:.40},
+    {g:30600,izd:.85,k:.40},{g:40000,izd:.85,k:.40},
+    {g:50000,izd:.70,k:.45,nov:true},{g:60000,izd:.55,k:.50,nov:true}
+  ],
+  stari: {izd:.85,k:.40,prosjek:1993}
+};
+const r2 = x => Math.round((x+Number.EPSILON)*100)/100;
+const fmt = (x,d=2) => isFinite(x) ? x.toLocaleString('hr-HR',{minimumFractionDigits:d,maximumFractionDigits:d}) : '–';
+const eur = x => fmt(x)+' €';
+const pct = x => fmt(x*100,1)+' %';
+const num = id => { const v=document.getElementById(id).value.trim().replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'); const n=parseFloat(v); return isFinite(n)&&n>=0?n:0; };
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stope = () => ({n:num('st-n')/100, v:num('st-v')/100});
+
+/* ---------- pomoćne funkcije ---------- */
+function razred(god){ const i=P.razredi.findIndex(r=>god<=r.g); return i<0?null:{i, ...P.razredi[i]}; }
+const pausDohodak = r => r2(r.g*(1-r.izd));
+const pausPorezMj = r => r2(pausDohodak(r)*P.porezPaus/12);
+function doprGlavna(k){ const o=r2(P.prosjek*k); return {osn:o, mo1:r2(o*.15), mo2:r2(o*.05), zo:r2(o*.165), get uk(){return r2(this.mo1+this.mo2+this.zo)}}; }
+function doprDrugaMj(r){ const b=Math.min(pausDohodak(r),P.kapDruga); return r2(r2(b*.175)/12); }
+function osnMO1(b){ if(b<300) return 0; if(b<=700) return b-300; if(b<=1300) return b-0.5*(1300-b); return b; }
+function porez(osn,s){ return r2(Math.min(osn,P.prag)*s.n + Math.max(osn-P.prag,0)*s.v); }
+function placa(bruto,s,odbitak=P.osobni,zo=true){
+  const mo1=r2(.15*osnMO1(bruto)), mo2=r2(.05*bruto), doh=r2(bruto-mo1-mo2);
+  const isk=Math.min(doh,odbitak), osn=r2(doh-isk), pz=porez(osn,s), neto=r2(doh-pz), z=zo?r2(.165*bruto):0;
+  return {bruto,mo1,mo2,doh,odbitak,isk,neisk:r2(odbitak-isk),osn,pz,neto,zo:z,trosak:r2(bruto+z)};
 }
-function calcUsporedba(){
-  const budget=parseFloat(document.getElementById('u_budget').value)||0;
-  const odbitak=parseFloat(document.getElementById('u_odbitak').value)||560;
-  if(budget<=0)return;
-  const ur_b=budget/1.165,ur_mo=ur_b*0.20,ur_d=ur_b-ur_mo,ur_oo=Math.min(ur_d,odbitak),ur_osn=Math.max(0,ur_d-ur_oo),ur_p=Math.min(ur_osn,350)*0.23+Math.max(0,ur_osn-350)*0.33,ur_n=ur_d-ur_p;
-  const ud_b=budget/1.075,ud_mo=ud_b*0.10,ud_d=ud_b-ud_mo,ud_p=ud_d*0.23,ud_n=ud_d-ud_p;
-  const au_b=budget/1.075,au_mo=au_b*0.10,au_osn=au_b-au_mo-au_b*0.30,au_p=Math.max(0,au_osn)*0.23,au_n=au_b-au_mo-au_p;
-  const pa_n=budget-290.978-45.90,paz_n=budget-66.9375-45.90;
-  const contracts=[{name:'Ugovor o radu',b:ur_b,n:ur_n},{name:'Ugovor o djelu',b:ud_b,n:ud_n},{name:'Autorski ugovor',b:au_b,n:au_n},{name:'Paušalni obrt (primarna)',b:budget,n:pa_n},{name:'Paušalni obrt (uz rad)',b:budget,n:paz_n}];
-  const maxN=Math.max(...contracts.map(c=>c.n));
-  document.getElementById('u_tbody').innerHTML=contracts.map(c=>{const isBest=Math.abs(c.n-maxN)<0.01;return '<tr class="'+(isBest?'best':'')+'"><td>'+(isBest?'⭐ ':'')+c.name+'</td><td style="text-align:right">'+fmt(c.b)+'</td><td style="text-align:right;font-weight:700">'+fmt(c.n)+'</td><td style="text-align:right"><span class="pct">'+fmtPct(c.n/budget)+'</span></td><td class="bar-cell"><div class="bar-wrap"><div class="bar-fill" style="width:'+(c.n/maxN*100).toFixed(1)+'%"></div></div></td></tr>';}).join('');
+
+/* ---------- 1. ugovori ---------- */
+function ugovori(){
+  const T=num('u-iznos'), s=stope();
+  const rad=placa(T/1.165,s);
+  const djB=T/1.075, djMO=djB*.10, djDoh=djB-djMO, djPz=djDoh*s.n, djNeto=djDoh-djPz;
+  const auB=T/1.0525, auIzd=auB*.3, auOsn=auB-auIzd, auMO=auOsn*.1, auDoh=auOsn-auMO, auPz=auDoh*s.n, auNeto=auDoh-auPz+auIzd;
+  const rz=razred(T*12);
+  const pG = rz ? (()=>{const d=doprGlavna(rz.k).uk, p=pausPorezMj(rz); return {d,p,neto:r2(T-d-p)};})() : null;
+  const pD = rz ? (()=>{const d=doprDrugaMj(rz), p=pausPorezMj(rz); return {d,p,neto:r2(T-d-p)};})() : null;
+  const o=[
+    {k:'Ugovor o radu',lbl:'Zaposlenje',neto:rad.neto},
+    {k:'Ugovor o djelu',lbl:'Drugi dohodak',neto:djNeto,extra:'Ako ti je to jedini prihod, kroz godišnju prijavu možeš dobiti povrat do '+eur(Math.min(djDoh,P.osobni)*s.n)+' mjesečno.'},
+    {k:'Autorski ugovor',lbl:'Drugi dohodak',neto:auNeto,extra:'Ako ti je to jedini prihod, kroz godišnju prijavu možeš dobiti povrat do '+eur(Math.min(auDoh,P.osobni)*s.n)+' mjesečno.'},
+    {k:'Paušalni obrt',lbl:rz?'Glavna djelatnost · '+(rz.i+1)+'. razred':'Glavna djelatnost',neto:pG?pG.neto:null,na:'Iznad 60.000 € godišnje nije moguć paušalni obrt.'},
+    {k:'Paušalni obrt uz posao',lbl:rz?'Uz ugovor o radu · '+(rz.i+1)+'. razred':'Uz ugovor o radu',neto:pD?pD.neto:null,na:'Iznad 60.000 € godišnje nije moguć paušalni obrt.'}
+  ];
+  cards('u-opts',o,T,'od ukupnog troška');
+  const row=(n,a)=>'<tr><td>'+n+'</td>'+a.map(x=>'<td class="num">'+(x==null?'–':eur(x))+'</td>').join('')+'</tr>';
+  document.getElementById('u-tbl').innerHTML='<thead><tr><th></th><th>Ugovor o radu</th><th>Ugovor o djelu</th><th>Autorski ugovor</th><th>Paušal</th><th>Paušal uz posao</th></tr></thead><tbody>'+
+    row('Ukupan trošak klijenta',[T,T,T,rz?T:null,rz?T:null])+
+    row('Bruto',[rad.bruto,djB,auB,null,null])+
+    row('Zdravstveno (plaća klijent)',[rad.zo,djB*.075,auOsn*.075,null,null])+
+    row('Mirovinsko I. i II. stup',[rad.mo1+rad.mo2,djMO,auMO,null,null])+
+    row('Doprinosi obrta',[null,null,null,pG&&pG.d,pD&&pD.d])+
+    row('Porez na dohodak',[rad.pz,djPz,auPz,pG&&pG.p,pD&&pD.p])+
+    '<tr class="tot"><td>Neto</td>'+o.map(x=>'<td class="num">'+(x.neto==null?'–':eur(x.neto))+'</td>').join('')+'</tr></tbody>';
 }
-const PA_BRACKETS=[{od:0,do:11300,dohodak:1695,porez:203.4},{od:11300,do:15300,dohodak:2295,porez:275.4},{od:15300,do:19900,dohodak:2985,porez:358.2},{od:19900,do:30600,dohodak:4590,porez:550.8},{od:30600,do:40000,dohodak:6000,porez:720},{od:40000,do:50000,dohodak:7500,porez:900},{od:50000,do:60000,dohodak:9000,porez:1080}];
-const UZ_RAD_DOPR=[296.63,401.63,522.38,803.25,1050,1312.5,1575];
-function calcPausalni(){
-  const prihod=parseFloat(document.getElementById('pa_prihod').value)||0;
-  const vrsta=document.getElementById('pa_vrsta').value;
-  const mjes=parseInt(document.getElementById('pa_mjes').value)||12;
-  const godP=mjes<12?(prihod/mjes*12):prihod;
-  let ri=PA_BRACKETS.length-1;
-  for(let i=0;i<PA_BRACKETS.length;i++){if(godP<=PA_BRACKETS[i].do){ri=i;break;}}
-  const r=PA_BRACKETS[ri];
-  const godDohodak=r.dohodak*(mjes/12),godPorez=godDohodak*0.12;
-  const godDopr=vrsta==='primarna'?290.978*mjes:UZ_RAD_DOPR[ri];
-  const godNeto=prihod-godPorez-godDopr,miesNeto=godNeto/mjes;
-  document.getElementById('pa_neto_god').textContent=fmt(godNeto);
-  document.getElementById('pa_neto_mjes').textContent=fmt(miesNeto);
-  document.getElementById('pa_doprinosi').textContent=fmt(godDopr);
-  document.getElementById('pa_porez').textContent=fmt(godPorez);
-  document.getElementById('pa_kvart').textContent=fmt(godPorez/4);
-  document.getElementById('pa_udio').textContent=fmtPct(prihod>0?godNeto/prihod:0);
-  document.getElementById('pa_brackets_body').innerHTML=PA_BRACKETS.map((b,i)=>'<tr class="'+(i===ri?'active-bracket':'')+'"><td>'+(i+1)+'</td><td>'+b.od.toLocaleString('hr-HR')+' €</td><td>'+b.do.toLocaleString('hr-HR')+' €</td><td>'+b.dohodak.toLocaleString('hr-HR')+' €</td><td>'+b.porez.toLocaleString('hr-HR',{minimumFractionDigits:1})+' €</td><td>'+(b.porez/12).toLocaleString('hr-HR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €</td></tr>').join('');
+
+function cards(id,o,base,txt){
+  const vals=o.filter(x=>x.neto!=null).map(x=>x.neto), max=Math.max(...vals);
+  document.getElementById(id).innerHTML=o.map(x=>{
+    if(x.neto==null) return '<div class="opt"><span class="lbl">'+esc(x.lbl)+'</span><h3>'+esc(x.k)+'</h3><div class="na">'+esc(x.na)+'</div></div>';
+    const best=x.neto===max&&vals.length>1, share=base>0?Math.max(0,x.neto/base):0;
+    return '<div class="opt'+(best?' best':'')+'"><span class="lbl">'+(best?'Najviše ti ostaje':esc(x.lbl))+'</span><h3>'+esc(x.k)+'</h3>'+
+      '<div class="big num">'+eur(x.neto)+'</div><div class="meter" aria-hidden="true"><i style="width:'+Math.min(100,share*100)+'%"></i></div>'+
+      '<span class="sub">'+pct(share)+' '+txt+'</span>'+(x.extra?'<span class="sub">'+esc(x.extra)+'</span>':'')+'</div>';
+  }).join('');
 }
-calcPlaca();calcUsporedba();calcPausalni();
+
+/* ---------- 2. paušal, d.o.o., dohodaš ---------- */
+const TR=[['najam','Najam prostora',1],['racun','Računovodstvo',1],['blag','Fiskalizacija i blagajna',1],['pret','Pretplate i alati',1],['odrz','Održavanje prostora',1],['prij','Prijevoz na posao',1],['kom','Komora',1],['repr','Reprezentacija',1],['vrt','Vrtić',0],['loko','Loko vožnja',0],['neo','Neoporezivi primici (dnevnice, nagrade…)',0]];
+const cw=document.getElementById('o-costs');
+cw.insertAdjacentHTML('beforeend',TR.map(([k,n,p])=>'<span>'+esc(n)+'</span>'+
+  (p?'<div class="inp"><input id="c-p-'+k+'" inputmode="decimal" value="0" aria-label="'+esc(n)+', paušal"><span>€</span></div>':'<span class="dash">–</span>')+
+  '<div class="inp"><input id="c-d-'+k+'" inputmode="decimal" value="0" aria-label="'+esc(n)+', d.o.o. i dohodaš"><span>€</span></div>').join(''));
+
+function oblik(){
+  const Pm=num('o-iznos'), s=stope();
+  const trP=TR.filter(t=>t[2]).reduce((a,t)=>a+num('c-p-'+t[0]),0);
+  const trD=TR.filter(t=>t[0]!=='neo').reduce((a,t)=>a+num('c-d-'+t[0]),0);
+  const neo=num('c-d-neo');
+  const warn=[];
+  // paušal
+  const rz=razred(Pm*12);
+  let pa=null; if(rz){ const d=doprGlavna(rz.k).uk, p=pausPorezMj(rz); pa={d,p,neto:r2(Pm-d-p),tros:r2(Pm-d-p-trP)}; }
+  // d.o.o. s plaćom direktora
+  const osnU=r2(P.prosjek*P.koefUprava), pl=placa(osnU,s);
+  const bd=r2(Pm-trD-pl.trosak), neoD=Math.min(neo,Math.max(bd,0)), osnDob=r2(bd-neoD);
+  const stDob=Pm*12<1e6?.10:.18, pDob=r2(Math.max(osnDob,0)*stDob), netoDob=r2(Math.max(osnDob,0)-pDob), pKap=r2(netoDob*.12), div=r2(netoDob-pKap);
+  const doo={pl,bd,neoD,osnDob,pDob,div,pKap,tros:r2(pl.neto+neoD+div+Math.min(osnDob,0))};
+  if(bd<0) warn.push('Za d.o.o. primitak ne pokriva troškove i plaću direktora ('+eur(pl.trosak)+' s doprinosima), pa nastaje gubitak.');
+  // dohodaš
+  const dG=doprGlavna(P.koefUprava), dd=dG.uk, pre=r2(Pm-trD-dd), neoH=Math.min(neo,Math.max(pre,0)), dohH=r2(pre-neoH);
+  const oH=Math.max(dohH-P.osobni,0), pH=porez(oH,s), netoH=r2(dohH-pH);
+  const doh={dd,neoH,dohH,pH,tros:r2(netoH+neoH)};
+  if(!rz) warn.push('Iznad 60.000 € godišnje paušalni obrt nije moguć.');
+  if(Pm*12<=60000) warn.push('Obrt dohodaš obično se isplati tek kad prijeđeš 60.000 € godišnje ili imaš velike troškove.');
+  cards('o-opts',[
+    {k:'Paušalni obrt',lbl:rz?(rz.i+1)+'. razred':'Paušal',neto:pa?pa.tros:null,na:'Nije moguć iznad 60.000 € godišnje.'},
+    {k:'d.o.o. ili j.d.o.o.',lbl:'Plaća direktora + dividenda',neto:doo.tros},
+    {k:'Obrt dohodaš',lbl:'Dohodak od samostalne djelatnosti',neto:doh.tros}
+  ],Pm,'od primitka ostaje za trošenje');
+  document.getElementById('o-warn').innerHTML=warn.map(w=>'<div class="warnbox">'+esc(w)+'</div>').join('');
+  const row=(n,a)=>'<tr><td>'+n+'</td>'+a.map(x=>'<td class="num">'+(x==null?'–':eur(x))+'</td>').join('')+'</tr>';
+  document.getElementById('o-tbl').innerHTML='<thead><tr><th></th><th>Paušal</th><th>d.o.o.</th><th>Dohodaš</th></tr></thead><tbody>'+
+    row('Mjesečni primitak',[rz?Pm:null,Pm,Pm])+
+    row('Troškovi posla',[rz?trP:null,trD,trD])+
+    row('Doprinosi',[pa&&pa.d,r2(pl.mo1+pl.mo2+pl.zo),dd])+
+    row('Porez na dohodak (plaća ili obrt)',[pa&&pa.p,pl.pz,pH])+
+    row('Neto plaća direktora',[null,pl.neto,null])+
+    row('Neoporezivi primici',[null,neoD,neoH])+
+    row('Dobit prije poreza',[null,osnDob,null])+
+    row('Porez na dobit ('+(stDob*100)+' %)',[null,pDob,null])+
+    row('Porez na dividendu (12 %)',[null,pKap,null])+
+    row('Dividenda neto',[null,div,null])+
+    '<tr class="tot"><td>Ostaje za trošenje</td><td class="num">'+(pa?eur(pa.tros):'–')+'</td><td class="num">'+eur(doo.tros)+'</td><td class="num">'+eur(doh.tros)+'</td></tr></tbody>';
+}
+
+/* ---------- 3. plaća ---------- */
+const KD=[.5,.7,1,1.4,1.9,2.5,3.2];
+function obracunPlace(){
+  const b=num('p-bruto'), s=stope(), dj=+document.getElementById('p-djeca').value, cl=+document.getElementById('p-clan').value, inv=+document.getElementById('p-inv').value, zo=document.getElementById('p-zo').value==='1';
+  const koef=KD.slice(0,dj).reduce((a,x)=>a+x,0)+cl*.5+inv;
+  const odb=r2(P.osobni+koef*P.osobni), pl=placa(b,s,odb,zo);
+  cards('p-opts',[{k:'Neto plaća',lbl:'Isplata na račun',neto:pl.neto}],pl.trosak,'od ukupnog troška poslodavca');
+  const row=(n,x,c)=>'<tr'+(c?' class="tot"':'')+'><td>'+n+'</td><td class="num">'+eur(x)+'</td></tr>';
+  document.getElementById('p-tbl').innerHTML='<tbody>'+row('Bruto plaća',pl.bruto)+row('Mirovinsko I. stup (15 %)',pl.mo1)+row('Mirovinsko II. stup (5 %)',pl.mo2)+row('Dohodak',pl.doh)+row('Osobni odbitak',pl.odbitak)+row('Porezna osnovica',pl.osn)+row('Porez na dohodak',pl.pz)+row('Neto plaća',pl.neto,1)+row('Zdravstveno (plaća poslodavac)',pl.zo)+row('Ukupan trošak poslodavca',pl.trosak,1)+'</tbody>';
+  document.getElementById('p-note').innerHTML=pl.neisk>0?'<div class="warnbox">Dio osobnog odbitka ('+eur(pl.neisk)+' mjesečno) ostaje neiskorišten jer je plaća preniska. Odbitak za djecu i uzdržavane članove možeš prenijeti na drugog roditelja ili člana obitelji s većom plaćom.</div>':'';
+}
+
+/* ---------- 4. paušalni obrt ---------- */
+function pausal(){
+  const prim=num('r-prim'), mj=+document.getElementById('r-mj').value, glavna=document.getElementById('r-vrsta').value==='g';
+  const god=mj?prim/mj*12:0, rz=razred(god);
+  if(!rz){ document.getElementById('r-opts').innerHTML='<div class="opt"><span class="lbl">Paušalni obrt</span><div class="na">Preračunato na 12 mjeseci to je '+esc(eur(god))+', a paušalni obrt moguć je do 60.000 € godišnje.</div></div>'; document.getElementById('r-calc').innerHTML=''; return; }
+  const doh=r2(pausDohodak(rz)/12*mj), pz=r2(doh*P.porezPaus), dM=glavna?doprGlavna(rz.k).uk:doprDrugaMj(rz), dp=r2(dM*mj), ost=r2(prim-pz-dp);
+  cards('r-opts',[{k:(rz.i+1)+'. razred',lbl:glavna?'Glavna djelatnost':'Uz posao',neto:ost}],prim,'primitaka ostaje nakon poreza i doprinosa');
+  const row=(n,x,c)=>'<tr'+(c?' class="tot"':'')+'><td>'+n+'</td><td class="num">'+eur(x)+'</td></tr>';
+  document.getElementById('r-calc').innerHTML='<tbody>'+row('Primici preračunati na 12 mjeseci',god)+row('Paušalni dohodak za '+mj+' mj.',doh)+row('Paušalni porez (12 %)',pz)+row('Porez mjesečno',r2(pz/mj))+row('Doprinosi mjesečno',dM)+row('Doprinosi za '+mj+' mj.',dp)+row('Ukupno porez i doprinosi',r2(pz+dp),1)+'</tbody>';
+}
+function razredi(){
+  let lo=0;
+  document.getElementById('r-tbl').innerHTML='<thead><tr><th>Razred i godišnji primici</th><th>Paušalni dohodak</th><th>Porez mjesečno</th><th>Doprinosi mjesečno (glavna djelatnost)</th><th>Doprinosi mjesečno (uz posao)</th></tr></thead><tbody>'+
+  P.razredi.map((r,i)=>{ const od=lo; lo=r.g; const d=doprGlavna(r.k).uk;
+    return '<tr><td><b>'+(i+1)+'.</b> '+fmt(od?od+0.01:0)+' – '+fmt(r.g)+' €'+(r.nov?'<span class="new">novo</span>':'')+'</td><td class="num">'+eur(pausDohodak(r))+'</td><td class="num">'+eur(pausPorezMj(r))+'</td><td class="num">'+eur(d)+'</td><td class="num">'+eur(doprDrugaMj(r))+'</td></tr>'; }).join('')+'</tbody>';
+}
+
+/* ---------- pokretanje ---------- */
+const all=()=>{ugovori();oblik();obracunPlace();pausal();razredi();};
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',all));
+document.querySelectorAll('.inp input').forEach(el=>el.addEventListener('focus',()=>el.select()));
+const tabs=[...document.querySelectorAll('.tab')];
+function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();sel(n);}});});
+all();
+}
 </script>
+<style>
+/* NOVI BREND: Montserrat, krem zaglavlje s tirkiznim valom, logo s maskotom, ljubičasta iz logotipa */
+:root{--navy:#1c2a46;--purple:#605aa7;--purple2:#4b4590;--lilac:#efeef8}
+h1{text-transform:uppercase;font-weight:800;letter-spacing:-.005em}
+h2,h3{font-weight:800;letter-spacing:-.005em}
+.top{background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1440v28c-240 26-480 26-720 6S240 8 0 34z' fill='%23a8dadc'/%3E%3Cpath d='M0 40c240-26 480-20 720 0s480 22 720-4' fill='none' stroke='%23605aa7' stroke-width='3'/%3E%3C/svg%3E") no-repeat top/100% 56px;color:var(--ink);padding-top:30px}
+.bar img{height:92px}
+.bar .lbl{color:var(--purple)}
+.hero h1{color:var(--navy)}
+.hero p{color:var(--body)}
+.pick{background:#fff;border-color:var(--line);color:var(--ink)}
+.pick:hover{background:var(--lilac)}
+.pick .lbl{color:var(--purple)}
+.pick span:last-child{color:var(--muted)}
+.pick[aria-selected=true]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.pick[aria-selected=true] .lbl{color:var(--teal)}
+.pick[aria-selected=true] span:last-child{color:#c9cfdc}
+.pick:focus-visible{outline-color:var(--purple)}
+.done{background:var(--navy);border:none}
+.top + .main,.main{border-top:1px solid var(--line)}
+</style>
 </body>
 </html>
