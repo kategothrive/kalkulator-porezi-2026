@@ -95,8 +95,8 @@ a{color:var(--purple2)}
       <h2 id="rates-h">Porezne stope tvog grada ili općine</h2>
       <p>Stope poreza na dohodak određuje grad ili općina u kojoj živiš. Upisane su zagrebačke. Svoje provjeri u <a href="https://porezna-uprava.gov.hr/hr/porez-na-dohodak-3939/3939" target="_blank" rel="noopener">tablici Porezne uprave</a>.</p>
     </div>
-    <div class="field"><label for="st-n">Niža stopa</label><div class="inp"><input id="st-n" inputmode="decimal" value="23"><span>%</span></div></div>
-    <div class="field"><label for="st-v">Viša stopa</label><div class="inp"><input id="st-v" inputmode="decimal" value="33"><span>%</span></div></div>
+    <div class="field"><label for="st-n">Niža stopa</label><div class="inp"><input id="st-n" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="23"><span>%</span></div></div>
+    <div class="field"><label for="st-v">Viša stopa</label><div class="inp"><input id="st-v" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="33"><span>%</span></div></div>
   </section>
 
   <div class="tabs" role="tablist" aria-label="Kalkulatori">
@@ -132,7 +132,7 @@ tr.tot td{font-weight:700;color:var(--ink)}
   <section class="card" role="tabpanel" id="p-ugovori" aria-labelledby="t-ugovori">
     <div class="panelhead">
       <div><h2>Isti posao, pet načina naplate</h2><p>Klijent ili poslodavac je spreman platiti ukupno ovoliko mjesečno. Pogledaj koliko ti ostaje ovisno o tome kako surađujete.</p></div>
-      <div class="field"><label for="u-iznos">Ukupan mjesečni trošak klijenta</label><div class="inp" style="min-width:220px"><input id="u-iznos" inputmode="decimal" value="2.000"><span>€</span></div></div>
+      <div class="field"><label for="u-iznos">Ukupan mjesečni trošak klijenta</label><div class="inp" style="min-width:220px"><input id="u-iznos" type="number" inputmode="decimal" min="0" step="any" value="2000"><span>€</span></div></div>
     </div>
     <div class="opts" id="u-opts"></div>
     <details class="det"><summary>Pogledaj cijeli obračun</summary><div class="tblwrap"><table id="u-tbl"></table></div></details>
@@ -153,7 +153,7 @@ tr.tot td{font-weight:700;color:var(--ink)}
   <section class="card" role="tabpanel" id="p-oblik" aria-labelledby="t-oblik" hidden>
     <div class="panelhead">
       <div><h2>Paušalni obrt, d.o.o. ili obrt dohodaš</h2><p>Upiši koliko mjesečno naplatiš i koliko trošiš na posao. Kalkulator pokazuje koliko ti ostaje za trošenje u svakom obliku.</p></div>
-      <div class="field"><label for="o-iznos">Mjesečni primitak</label><div class="inp" style="min-width:220px"><input id="o-iznos" inputmode="decimal" value="3.000"><span>€</span></div></div>
+      <div class="field"><label for="o-iznos">Mjesečni primitak</label><div class="inp" style="min-width:220px"><input id="o-iznos" type="number" inputmode="decimal" min="0" step="any" value="3000"><span>€</span></div></div>
     </div>
     <div class="two">
       <div>
@@ -178,7 +178,7 @@ tr.tot td{font-weight:700;color:var(--ink)}
     </div>
     <div class="two">
       <div style="display:flex;flex-direction:column;gap:14px">
-        <div class="field"><label for="p-bruto">Bruto plaća</label><div class="inp"><input id="p-bruto" inputmode="decimal" value="1.407,90"><span>€</span></div></div>
+        <div class="field"><label for="p-bruto">Bruto plaća</label><div class="inp"><input id="p-bruto" type="number" inputmode="decimal" min="0" step="any" value="1407.90"><span>€</span></div></div>
         <div class="field"><label for="p-djeca">Broj uzdržavane djece</label><div class="inp"><select id="p-djeca"><option value="0">Nema</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div></div>
         <div class="field"><label for="p-clan">Ostali uzdržavani članovi</label><div class="inp"><select id="p-clan"><option value="0">Nema</option><option>1</option><option>2</option><option>3</option></select></div></div>
         <div class="field"><label for="p-inv">Invaliditet</label><div class="inp"><select id="p-inv"><option value="0">Nema</option><option value="0.3">Manji od 100 %</option><option value="1">100 %</option></select></div></div>
@@ -198,7 +198,7 @@ tr.tot td{font-weight:700;color:var(--ink)}
     </div>
     <div class="two">
       <div style="display:flex;flex-direction:column;gap:14px">
-        <div class="field"><label for="r-prim">Ukupni primici u godini</label><div class="inp"><input id="r-prim" inputmode="decimal" value="24.000"><span>€</span></div></div>
+        <div class="field"><label for="r-prim">Ukupni primici u godini</label><div class="inp"><input id="r-prim" type="number" inputmode="decimal" min="0" step="any" value="24000"><span>€</span></div></div>
         <div class="field"><label for="r-vrsta">Obrt ti je</label><div class="inp"><select id="r-vrsta"><option value="g">Glavna djelatnost</option><option value="d">Uz posao (ugovor o radu)</option></select></div></div>
         <div class="field"><label for="r-mj">Broj mjeseci poslovanja</label><div class="inp"><select id="r-mj"><option>12</option><option>11</option><option>10</option><option>9</option><option>8</option><option>7</option><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><small>Svaki puni mjesec plus mjesec u kojem si otvorio/la obrt.</small></div>
       </div>
@@ -253,7 +253,7 @@ const r2 = x => Math.round((x+Number.EPSILON)*100)/100;
 const fmt = (x,d=2) => isFinite(x) ? x.toLocaleString('hr-HR',{minimumFractionDigits:d,maximumFractionDigits:d}) : '–';
 const eur = x => fmt(x)+' €';
 const pct = x => fmt(x*100,1)+' %';
-const num = id => { const v=document.getElementById(id).value.trim().replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'); const n=parseFloat(v); return isFinite(n)&&n>=0?n:0; };
+const num = id => { const n=document.getElementById(id).valueAsNumber; return isFinite(n)&&n>=0?n:0; };
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stope = () => ({n:num('st-n')/100, v:num('st-v')/100});
 
@@ -314,8 +314,8 @@ function cards(id,o,base,txt){
 const TR=[['najam','Najam prostora',1],['racun','Računovodstvo',1],['blag','Fiskalizacija i blagajna',1],['pret','Pretplate i alati',1],['odrz','Održavanje prostora',1],['prij','Prijevoz na posao',1],['kom','Komora',1],['repr','Reprezentacija',1],['vrt','Vrtić',0],['loko','Loko vožnja',0],['neo','Neoporezivi primici (dnevnice, nagrade…)',0]];
 const cw=document.getElementById('o-costs');
 cw.insertAdjacentHTML('beforeend',TR.map(([k,n,p])=>'<span>'+esc(n)+'</span>'+
-  (p?'<div class="inp"><input id="c-p-'+k+'" inputmode="decimal" value="0" aria-label="'+esc(n)+', paušal"><span>€</span></div>':'<span class="dash">–</span>')+
-  '<div class="inp"><input id="c-d-'+k+'" inputmode="decimal" value="0" aria-label="'+esc(n)+', d.o.o. i dohodaš"><span>€</span></div>').join(''));
+  (p?'<div class="inp"><input id="c-p-'+k+'" type="number" inputmode="decimal" min="0" step="any" value="0" aria-label="'+esc(n)+', paušal"><span>€</span></div>':'<span class="dash">–</span>')+
+  '<div class="inp"><input id="c-d-'+k+'" type="number" inputmode="decimal" min="0" step="any" value="0" aria-label="'+esc(n)+', d.o.o. i dohodaš"><span>€</span></div>').join(''));
 
 function oblik(){
   const Pm=num('o-iznos'), s=stope();
@@ -417,6 +417,8 @@ h2,h3{font-weight:800;letter-spacing:-.005em}
 .pick[aria-selected=true] span:last-child{color:#c9cfdc}
 .pick:focus-visible{outline-color:var(--purple)}
 .done{background:var(--navy);border:none}
+.inp input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.inp input[type=number]::-webkit-inner-spin-button,.inp input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .top + .main,.main{border-top:1px solid var(--line)}
 </style>
 </body>
